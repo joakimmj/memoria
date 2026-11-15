@@ -135,6 +135,24 @@ func TestAttach(t *testing.T) {
 			source: "a.md", field: "next", target: "b.md",
 		},
 		{
+			name: "replaced link was the last one to show",
+			fields: map[string]config.Synapse{
+				"children": {Inverse: "parent", List: true},
+				"parent":   {Inverse: "children"},
+			},
+			files: map[string]string{
+				"a.md": "# A\n",
+				"b.md": block("- **parent:** [c](c.md)") + "# B\n",
+				"c.md": block("- **children:** [b](b.md)") + "# C\n",
+			},
+			source: "a.md", field: "children", target: "b.md",
+			want: map[string]string{
+				"a.md": block("- **children:** [b](b.md)") + "# A\n",
+				"b.md": block("- **parent:** [a](a.md)") + "# B\n",
+				"c.md": "# C\n",
+			},
+		},
+		{
 			name:   "replaced target whose file is gone",
 			fields: single,
 			files: map[string]string{

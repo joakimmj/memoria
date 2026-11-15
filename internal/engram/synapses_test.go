@@ -135,6 +135,9 @@ func TestWriteSynapses(t *testing.T) {
 		{name: "new, no final newline", content: "# A", want: block + "\n# A"},
 		{name: "replace keeps the rest", content: "---\nk: v\n---\n<!-- SYNAPSES -->\nold\n<!-- /SYNAPSES -->\n\n# A\ntext\n", want: "---\nk: v\n---\n" + block + "\n# A\ntext\n"},
 		{name: "nothing to show leaves the file", content: "# A\n", fields: map[string]config.Synapse{}, want: "# A\n"},
+		{name: "nothing to show removes the block", content: block + "\n# A\n", fields: map[string]config.Synapse{}, want: "# A\n"},
+		{name: "nothing to show, under frontmatter", content: "---\nk: v\n---\n" + block + "\n# A\n", fields: map[string]config.Synapse{}, want: "---\nk: v\n---\n\n# A\n"},
+		{name: "nothing to show, block alone", content: block, fields: map[string]config.Synapse{}, want: ""},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

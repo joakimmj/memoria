@@ -20,6 +20,7 @@ Both engrams are in one brain; see "Engram arguments" in mia(1). Every file
 is read before any is written. The block is rewritten with its fields sorted;
 a field the config does not name is kept, while a line that is not a field,
 and a link in a field that is not to an engram in the brain, are dropped.
+A block left with no field to show is removed.
 
 ## OUTPUT
 
