@@ -101,6 +101,8 @@ func TestConfigErrorNamesBrain(t *testing.T) {
 		{"engrams", "--brain", "work"},
 		{"engram", "a"},
 		{"tasks", "--engram", "a"},
+		{"check", "--brain", "work"},
+		{"rebuild", "--brain", "work", "--fix"},
 		{"create-engram", "--brain", "work", "--title", "x"},
 		{"attach-synapse", "a", "down", "b"},
 	} {

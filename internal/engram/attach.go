@@ -18,6 +18,7 @@ import (
 var (
 	ErrNoField = errors.New("not a synapse field")
 	ErrSelf    = errors.New("an engram cannot be attached to itself")
+	ErrHeld    = errors.New("field already holds another engram")
 )
 
 // Attached is the answer of Attach.
@@ -38,7 +39,7 @@ func Attach(cfg config.Config, source brain.Ref, field string, target brain.Ref)
 	if source.File == target.File {
 		return Attached{}, fmt.Errorf("(%s) %s: %w", b.Name, source.File, ErrSelf)
 	}
-	s := &session{brain: b, fields: cfg.Synapses, docs: map[string]*doc{}}
+	s := newSession(b, cfg)
 	for _, file := range []string{source.File, target.File} {
 		if _, err := s.load(file); err != nil {
 			return Attached{}, err
@@ -51,6 +52,25 @@ func Attach(cfg config.Config, source brain.Ref, field string, target brain.Ref)
 		return Attached{}, fmt.Errorf("(%s) %w", b.Name, err)
 	}
 	return Attached{Brain: b.Name, Source: source.Path(), Field: field, Target: target.Path()}, nil
+}
+
+// AttachInverse writes the missing inverse of source's field on target. Unlike
+// Attach it never replaces: a single-value inverse holding another engram is
+// ErrHeld.
+func AttachInverse(cfg config.Config, source brain.Ref, field string, target brain.Ref) error {
+	s := newSession(source.Brain, cfg)
+	if inverse, ok := s.inverse(field); ok && !s.fields[inverse].List {
+		d, err := s.load(target.File)
+		if err != nil {
+			return err
+		}
+		held := d.synapses[inverse]
+		if len(held) > 0 && !slices.Contains(held, source.File) {
+			return fmt.Errorf("(%s) %s: %s → %s: %w", source.Brain.Name, target.File, inverse, source.File, ErrHeld)
+		}
+	}
+	_, err := Attach(cfg, source, field, target)
+	return err
 }
 
 func (s *session) attach(source, field, target string) error {
@@ -101,6 +121,10 @@ type session struct {
 	brain  brain.Brain
 	fields map[string]config.Synapse
 	docs   map[string]*doc
+}
+
+func newSession(b brain.Brain, cfg config.Config) *session {
+	return &session{brain: b, fields: cfg.Synapses, docs: map[string]*doc{}}
 }
 
 func (s *session) load(file string) (*doc, error) {
