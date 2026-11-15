@@ -1,7 +1,6 @@
 package cli
 
 import (
-	"github.com/joakimmj/memoria/internal/config"
 	"github.com/joakimmj/memoria/internal/engram"
 )
 
@@ -14,7 +13,7 @@ func runAttachSynapse(inv Invocation) (any, error) {
 	if err != nil {
 		return nil, err
 	}
-	cfg, err := config.Load(source.Brain.Location)
+	cfg, err := loadConfig(source.Brain)
 	if err != nil {
 		return nil, err
 	}

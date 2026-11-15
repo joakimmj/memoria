@@ -4,7 +4,6 @@ import (
 	"io"
 	"time"
 
-	"github.com/joakimmj/memoria/internal/config"
 	"github.com/joakimmj/memoria/internal/engram"
 )
 
@@ -13,7 +12,7 @@ func runCreateEngram(inv Invocation) (any, error) {
 	if err != nil {
 		return nil, err
 	}
-	cfg, err := config.Load(b.Location)
+	cfg, err := loadConfig(b)
 	if err != nil {
 		return nil, err
 	}

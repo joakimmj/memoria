@@ -17,5 +17,5 @@ func runConfig(inv Invocation) (any, error) {
 	if err != nil {
 		return nil, err
 	}
-	return config.Load(b.Location)
+	return loadConfig(b)
 }
