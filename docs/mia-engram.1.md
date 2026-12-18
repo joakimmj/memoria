@@ -46,4 +46,4 @@ mia engram ./2026-08-01_project_x.md --body
 
 ## SEE ALSO
 
-mia-engrams(1), mia-attach-synapse(1)
+mia-engrams(1), mia-attach-synapse(1), mia-engram(5)

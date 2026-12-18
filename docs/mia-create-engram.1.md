@@ -72,4 +72,4 @@ mia create-engram --brain journal
 
 ## SEE ALSO
 
-mia-config(5), mia-brains(1)
+mia-config(5), mia-engram(5), mia-brains(1)

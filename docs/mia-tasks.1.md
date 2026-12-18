@@ -51,4 +51,4 @@ mia tasks --engram 2026-10-20_weekly_sync
 
 ## SEE ALSO
 
-mia-engrams(1), mia-config(5)
+mia-engrams(1), mia-config(5), mia-engram(5)

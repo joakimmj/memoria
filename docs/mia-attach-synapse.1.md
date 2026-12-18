@@ -49,4 +49,4 @@ mia attach-synapse --brain work ./2026-08-01_project_x.md down meeting_notes
 
 ## SEE ALSO
 
-mia(1), mia-config(5), mia-create-engram(1)
+mia(1), mia-config(5), mia-engram(5), mia-create-engram(1)

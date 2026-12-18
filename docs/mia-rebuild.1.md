@@ -46,4 +46,4 @@ mia rebuild --brain work --fix
 
 ## SEE ALSO
 
-mia-check(1), mia-config(5)
+mia-check(1), mia-config(5), mia-engram(5)
