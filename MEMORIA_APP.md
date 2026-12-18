@@ -617,9 +617,10 @@ are kept and left alone.
 
 **Writing** regenerates the block from the engram's synapses: configured
 fields and kept hand-added ones, sorted. A block with no field line to show
-is not written at all. The frontmatter is only read, never changed, by a
-block write; frontmatter that cannot be read refuses the write, since a block
-placed above an unreadable opening `---` would break it for every reader.
+is not written at all, and an existing one is removed. The frontmatter is only
+read, never changed, by a block write; frontmatter that cannot be read refuses
+the write, since a block placed above an unreadable opening `---` would break
+it for every reader.
 
 **Reading** answers each field's links in order.
 
@@ -923,7 +924,9 @@ in use counts as a reference for `orphaned_concept`.
 
 `rebuild --fix` first:
 
-1. writes every missing inverse (attach, §8.1);
+1. writes every missing inverse (attach, §8.1), unless the inverse field is
+   `list = false` and holds another engram: writing it would drop that link,
+   so the problem stays, with a warning on stderr;
 2. rewrites every `non_canonical_mention` into its field's form, merging two
    values for one concept;
 3. regenerates every existing `SYNAPSES` block from config, which adds a line
