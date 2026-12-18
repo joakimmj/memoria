@@ -3,7 +3,7 @@
 ## Project
 
 `memoria`: note-taking system over folders of markdown. One Go binary, `mia`.
-Spec: `dev-docs/MEMORIA_APP.md` — source of truth for behavior, formats,
+Spec: `.worktrees/spec/MEMORIA_APP.md` — source of truth for behavior, formats,
 commands, build order. Read the relevant section before working on a feature;
 cite it by `§` in chat.
 Spec and code disagree → stop, say so, ask which to change. Never silently
@@ -43,7 +43,7 @@ Each step (a §21 item, or part of one):
 5. **Check.** `gofmt`, `go vet`, `go test ./...` green. Docs for any new
    command or config key (§17.4) in the same change.
 6. **Wrap up.** Go concepts learned this step, one line each, appended to
-   `dev-docs/GO_NOTES.md` (create if missing). Then suggest a commit message
+   `.worktrees/spec/GO_NOTES.md` (create if missing). Then suggest a commit message
    in chat — I commit myself.
 
 Teaching rules:
@@ -73,7 +73,7 @@ Teaching rules:
 - Code documents itself: names over comments. A comment only for a
   non-obvious why, kept to a line or two. No comments on self-explanatory
   unexported helpers, no labels on obvious variables.
-- Nothing shipped references `dev-docs/`: no `§` or `MEMORIA_APP.md` in code,
+- Nothing shipped references `.worktrees/spec/`: no `§` or `MEMORIA_APP.md` in code,
   tests, Makefile or `docs/`. `docs/` is the product's documentation; cite a
   manual page instead, e.g. `mia(1)`.
 - Git is mine. No `git add`, `commit`, `branch`, `checkout`, `stash`, `reset`,
