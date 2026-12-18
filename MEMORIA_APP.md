@@ -425,8 +425,9 @@ delimiter never closed is not frontmatter.
 
 - Fields are scalars and single-level lists. A list is block style (`- item`
   lines under the key) or flow style on one line (`tags: [java, proj_web]`,
-  `tags: []`); items may be double-quoted to hold a comma
-  (`["Smith, Alice"]`).
+  `tags: []`). A scalar or an item may be quoted, double or single, to hold
+  what would otherwise be read as syntax (`["Smith, Alice"]`); writing uses
+  double quotes.
 - A value is a string or a list, decided by what follows the key: a flow list
   or `- ` lines is a list, `tags: java` a string, and a bare `tags:` the empty
   string. Readers that expect a list normalise: empty or missing → `[]`, a
