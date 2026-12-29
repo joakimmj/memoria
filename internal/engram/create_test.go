@@ -26,6 +26,7 @@ func TestCreate(t *testing.T) {
 	hiddenSynapses := defaults
 	hiddenSynapses.Synapses = map[string]config.Synapse{"next": {List: true}}
 	const header = "<!-- SYNAPSES -->\n- **down:**\n- **up:**\n***\n<!-- /SYNAPSES -->\n\n"
+	const example = "```md\n<!-- SYNAPSES -->\n- **down:** [note](note.md)\n<!-- /SYNAPSES -->\n```\n"
 	tests := []struct {
 		name     string
 		cfg      config.Config
@@ -39,6 +40,7 @@ func TestCreate(t *testing.T) {
 		{name: "date alone without a title", cfg: defaults, wantFile: "2026-08-01.md", want: header + "# \n\n", wantBody: Position{Line: 9}},
 		{name: "title trimmed", cfg: withPrefix("none"), opts: Options{Title: "  Project X  "}, wantFile: "project_x.md", want: header + "# Project X\n\n", wantBody: Position{Line: 9}},
 		{name: "body", cfg: withPrefix("none"), opts: Options{Title: "x", Body: "hello\n"}, wantFile: "x.md", want: header + "# x\n\nhello\n", wantBody: Position{Line: 9}},
+		{name: "synapses example in body", cfg: withPrefix("none"), opts: Options{Title: "x", Body: example}, wantFile: "x.md", want: header + "# x\n\n" + example, wantBody: Position{Line: 9}},
 		{name: "no synapse fields, no header", cfg: noSynapses, opts: Options{Title: "x"}, wantFile: "2026-08-01_x.md", want: "# x\n\n", wantBody: Position{Line: 3}},
 		{name: "no field to show, no header", cfg: hiddenSynapses, opts: Options{Title: "x"}, wantFile: "2026-08-01_x.md", want: "# x\n\n", wantBody: Position{Line: 3}},
 		{name: "none needs a title", cfg: withPrefix("none"), wantErr: ErrNoTitle},

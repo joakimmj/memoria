@@ -19,6 +19,9 @@ func TestSection(t *testing.T) {
 		{name: "closing only", content: "a\n<!-- /S -->\n"},
 		{name: "closing before opening is skipped", content: "<!-- /S -->\n<!-- S -->\na\n<!-- /S -->\n", want: []string{"a"}, wantOK: true},
 		{name: "first section wins", content: "<!-- S -->\na\n<!-- /S -->\n<!-- S -->\nb\n<!-- /S -->\n", want: []string{"a"}, wantOK: true},
+		{name: "markers in fenced code", content: "```md\n<!-- S -->\na\n<!-- /S -->\n```\n"},
+		{name: "section after fenced example", content: "~~~\n<!-- S -->\na\n<!-- /S -->\n~~~\n<!-- S -->\nb\n<!-- /S -->\n", want: []string{"b"}, wantOK: true},
+		{name: "fence in frontmatter", content: "---\nexample: |\n  ~~~\n---\n<!-- S -->\na\n<!-- /S -->\n", want: []string{"a"}, wantOK: true},
 		{name: "other name", content: "<!-- SX -->\na\n<!-- /SX -->\n"},
 		{name: "marker inside a line", content: "x <!-- S -->\na\n<!-- /S -->\n"},
 	}

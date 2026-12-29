@@ -6,21 +6,25 @@ func markers(name string) (open, close string) {
 	return "<!-- " + name + " -->", "<!-- /" + name + " -->"
 }
 
-// SectionBounds returns the indexes of section name's marker lines.
+// SectionBounds returns the indexes of section name's marker lines outside
+// frontmatter and fenced code.
 func SectionBounds(lines []string, name string) (open, close int, ok bool) {
 	openMarker, closeMarker := markers(name)
-	is := func(marker string) func(string) bool {
-		return func(line string) bool { return trimmed(line) == marker }
+	open = -1
+	var f fence
+	for i := FrontmatterEnd(lines); i < len(lines); i++ {
+		line := trimmed(lines[i])
+		if f.step(line) {
+			continue
+		}
+		switch {
+		case open < 0 && line == openMarker:
+			open = i
+		case open >= 0 && line == closeMarker:
+			return open, i, true
+		}
 	}
-	open = slices.IndexFunc(lines, is(openMarker))
-	if open < 0 {
-		return 0, 0, false
-	}
-	after := slices.IndexFunc(lines[open+1:], is(closeMarker))
-	if after < 0 {
-		return 0, 0, false
-	}
-	return open, open + 1 + after, true
+	return 0, 0, false
 }
 
 // Section returns a copy of the body of section name.
